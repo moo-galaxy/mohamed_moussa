@@ -1,1378 +1,1292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="My Projects - Mohamed Reda Portfolio | Web Development, Python Automation, SEO">
-    <meta name="author" content="Mohamed Reda Moussa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"
+    />
+    <meta
+      name="description"
+      content="My Projects - Mohamed Reda Portfolio | Web Development, Python Automation, SEO"
+    />
+    <meta name="author" content="Mohamed Reda Moussa" />
     <title>My Projects | Mohamed Reda Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        /* [نفس الـ CSS السابق بدون تغيير] */
-        :root {
-            --primary-color: #F97316;
-            --primary-light: #FB923C;
-            --primary-dark: #EA580C;
-            --bg-dark: #0a0a0a;
-            --bg-card: rgba(255, 255, 255, 0.05);
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.7);
-            --text-muted: rgba(255, 255, 255, 0.5);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --border-hover: rgba(249, 115, 22, 0.4);
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
-            --transition: 0.3s ease;
-            --border-radius: 12px;
-        }
+      :root {
+        --primary-color: #f97316;
+        --primary-light: #fb923c;
+        --primary-dark: #ea580c;
+        --bg-dark: #0a0a0a;
+        --bg-card: rgba(255, 255, 255, 0.05);
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.7);
+        --text-muted: rgba(255, 255, 255, 0.5);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --border-hover: rgba(249, 115, 22, 0.4);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+        --transition: 0.3s ease;
+        --border-radius: 12px;
+      }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
 
-        #particles-js {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
+      #particles-js {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
 
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(10, 10, 10, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition: var(--transition);
+      }
+
+      nav.scrolled {
+        padding: 15px 50px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-color);
+      }
+
+      .logo-text {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        letter-spacing: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary-color);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .language-toggle {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        transition: var(--transition);
+      }
+
+      .language-toggle:hover {
+        border-color: var(--primary-color);
+        background: rgba(249, 115, 22, 0.1);
+      }
+
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 2px;
+        background: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      section {
+        padding: 120px 20px 60px;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      .section-title span {
+        color: var(--primary-color);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--primary-light)
+        );
+        border-radius: 3px;
+      }
+
+      .page-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        font-size: 0.9rem;
+      }
+
+      .back-link:hover {
+        color: var(--primary-color);
+      }
+
+      .projects-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        width: 100%;
+      }
+
+      .project-card {
+        background: var(--bg-card);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: var(--transition);
+        border: 1px solid var(--border-color);
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border-hover);
+        box-shadow: var(--shadow-md);
+      }
+
+      .project-preview {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+      }
+
+      .project-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .project-card:hover .project-preview img {
+        transform: scale(1.05);
+      }
+
+      .project-preview-placeholder {
+        font-size: 3rem;
+        color: var(--primary-light);
+      }
+
+      .project-content {
+        padding: 20px;
+      }
+
+      .project-content h3 {
+        color: var(--text-primary);
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .featured-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(249, 115, 22, 0.15);
+        color: var(--primary-light);
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        border: 1px solid rgba(249, 115, 22, 0.3);
+      }
+
+      .project-content p {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .tech-tag {
+        background: rgba(249, 115, 22, 0.1);
+        color: var(--primary-light);
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border: 1px solid rgba(249, 115, 22, 0.2);
+      }
+
+      .project-links {
+        display: flex;
+        gap: 15px;
+      }
+
+      .project-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .project-link:hover {
+        color: var(--primary-color);
+      }
+
+      footer {
+        background: rgba(10, 10, 10, 0.9);
+        border-top: 1px solid var(--border-color);
+        padding: 50px 20px;
+        margin-top: 80px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .footer-logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      .footer-text {
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto 30px;
+        line-height: 1.8;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .social-link {
+        width: 45px;
+        height: 45px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 1.1rem;
+      }
+
+      .social-link:hover {
+        background: rgba(249, 115, 22, 0.1);
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid var(--border-color);
+        padding-top: 20px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .whatsapp-button {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 50px;
+        height: 50px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        z-index: 999;
+        transition: var(--transition);
+        text-decoration: none;
+      }
+
+      .whatsapp-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+      }
+
+      .fab {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .fab.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .fab:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(249, 115, 22, 0.6);
+      }
+
+      .empty-state {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 50px;
+      }
+
+      @media (max-width: 1024px) {
         nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 50px;
-            background: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 1000;
-            transition: var(--transition);
+          padding: 20px 30px;
         }
+      }
 
-        nav.scrolled {
-            padding: 15px 50px;
-            box-shadow: var(--shadow-md);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .logo-img {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary-color);
-        }
-
-        .logo-text {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-color);
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--primary-color);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-color);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .language-toggle {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 8px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            transition: var(--transition);
-        }
-
-        .language-toggle:hover {
-            border-color: var(--primary-color);
-            background: rgba(249, 115, 22, 0.1);
+      @media (max-width: 768px) {
+        nav {
+          padding: 15px 20px;
         }
 
         .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
+          display: flex;
         }
 
-        .menu-toggle span {
-            width: 25px;
-            height: 2px;
-            background: var(--text-primary);
-            transition: var(--transition);
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          right: -100%;
+          width: 100%;
+          height: calc(100vh - 70px);
+          background: rgba(10, 10, 10, 0.95);
+          backdrop-filter: blur(10px);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 30px;
+          transition: var(--transition);
+        }
+
+        .nav-links.active {
+          right: 0;
+        }
+
+        .nav-links a {
+          font-size: 1.2rem;
         }
 
         section {
-            padding: 120px 20px 60px;
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 800;
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-
-        .section-title span {
-            color: var(--primary-color);
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-            border-radius: 3px;
-        }
-
-        .page-navigation {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            font-size: 0.9rem;
-        }
-
-        .back-link:hover {
-            color: var(--primary-color);
+          padding: 100px 15px 40px;
         }
 
         .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-            width: 100%;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            transition: var(--transition);
-            border: 1px solid var(--border-color);
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--border-hover);
-            box-shadow: var(--shadow-md);
+          grid-template-columns: 1fr;
+          gap: 20px;
         }
 
         .project-preview {
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-            background: rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid var(--border-color);
-            position: relative;
+          height: 180px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          padding: 10px 15px;
         }
 
-        .project-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
+        .logo-img {
+          width: 30px;
+          height: 30px;
         }
 
-        .project-card:hover .project-preview img {
-            transform: scale(1.05);
+        .logo-text {
+          font-size: 1.2rem;
         }
 
-        .project-preview-placeholder {
-            font-size: 3rem;
-            color: var(--primary-light);
+        section {
+          padding: 90px 10px 30px;
         }
 
-        .project-content {
-            padding: 20px;
-        }
-
-        .project-content h3 {
-            color: var(--text-primary);
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .project-content p {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-
-        .tech-tag {
-            background: rgba(249, 115, 22, 0.1);
-            color: var(--primary-light);
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            border: 1px solid rgba(249, 115, 22, 0.2);
-        }
-
-        .project-links {
-            display: flex;
-            gap: 15px;
-        }
-
-        .project-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .project-link:hover {
-            color: var(--primary-color);
-        }
-
-        footer {
-            background: rgba(10, 10, 10, 0.9);
-            border-top: 1px solid var(--border-color);
-            padding: 50px 20px;
-            margin-top: 80px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .footer-logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-        }
-
-        .footer-text {
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 30px;
-            line-height: 1.8;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 30px;
-        }
-
-        .social-link {
-            width: 45px;
-            height: 45px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: var(--transition);
-            font-size: 1.1rem;
-        }
-
-        .social-link:hover {
-            background: rgba(249, 115, 22, 0.1);
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border-color);
-            padding-top: 20px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
+        .whatsapp-button,
+        .fab {
+          width: 40px;
+          height: 40px;
+          font-size: 1.2rem;
+          bottom: 20px;
         }
 
         .whatsapp-button {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            width: 50px;
-            height: 50px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            transition: var(--transition);
-            text-decoration: none;
-        }
-
-        .whatsapp-button:hover {
-            transform: scale(1.1);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+          left: 20px;
         }
 
         .fab {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            cursor: pointer;
-            box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
+          right: 20px;
         }
 
-        .fab.show {
-            opacity: 1;
-            visibility: visible;
+        .footer-content {
+          padding: 0 10px;
         }
+      }
 
-        .fab:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(249, 115, 22, 0.6);
-        }
+      html[lang="ar"] body {
+        direction: rtl;
+      }
 
-        @media (max-width: 1024px) {
-            nav {
-                padding: 20px 30px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                padding: 15px 20px;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                right: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: rgba(10, 10, 10, 0.95);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 30px;
-                transition: var(--transition);
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links a {
-                font-size: 1.2rem;
-            }
-
-            section {
-                padding: 100px 15px 40px;
-            }
-
-            .projects-container {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .project-preview {
-                height: 180px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav {
-                padding: 10px 15px;
-            }
-
-            .logo-img {
-                width: 30px;
-                height: 30px;
-            }
-
-            .logo-text {
-                font-size: 1.2rem;
-            }
-
-            section {
-                padding: 90px 10px 30px;
-            }
-
-            .whatsapp-button,
-            .fab {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-                bottom: 20px;
-            }
-
-            .whatsapp-button {
-                left: 20px;
-            }
-
-            .fab {
-                right: 20px;
-            }
-
-            .footer-content {
-                padding: 0 10px;
-            }
-        }
-
-        html[lang="ar"] body {
-            direction: rtl;
-        }
-
-        html[lang="ar"] .back-link i {
-            transform: scaleX(-1);
-        }
+      html[lang="ar"] .back-link i {
+        transform: scaleX(-1);
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
     <div id="particles-js"></div>
 
     <nav id="navbar">
-        <a href="../index.html" class="logo">
-            <img src="https://media.licdn.com/dms/image/v2/D4D03AQF1tOHZBWlEMA/profile-displayphoto-scale_200_200/B4DZlsdKdXJQAY-/0/1758461210926?e=2147483647&v=beta&t=RE8QwMxcJZ6rT68T4whw5kIRxgQIPDFeF7q6F8LahIo"
-                alt="Mohamed Reda" class="logo-img" loading="lazy">
-            <span class="logo-text">MR</span>
-        </a>
-        <div class="nav-links" id="navLinks">
-            <a href="../index.html#home" data-key="home">Home</a>
-            <a href="../index.html#about" data-key="about">About</a>
-            <a href="../index.html#skills" data-key="skills">Skills</a>
-            <a href="../index.html#services" data-key="services">Services</a>
-            <a href="../index.html#journey" data-key="journey">Journey</a>
-            <a href="../index.html#brand" data-key="brand">Heend Mand</a>
-            <a href="books.html" data-key="books">Books</a>
-            <a href="certificates.html" data-key="certificates">Certificates</a>
-            <a href="projects.html" data-key="projects" class="active">Projects</a>
-            <a href="../index.html#contact" data-key="contact">Contact</a>
-            <button class="language-toggle" id="languageToggle">
-                <span id="languageText">العربية</span>
-                <i class="fas fa-globe"></i>
-            </button>
-        </div>
-        <div class="menu-toggle" id="menuToggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+      <a href="../index.html" class="logo">
+        <img
+          src="https://media.licdn.com/dms/image/v2/D4D03AQF1tOHZBWlEMA/profile-displayphoto-scale_200_200/B4DZlsdKdXJQAY-/0/1758461210926?e=2147483647&v=beta&t=RE8QwMxcJZ6rT68T4whw5kIRxgQIPDFeF7q6F8LahIo"
+          alt="Mohamed Reda"
+          class="logo-img"
+          loading="lazy"
+        />
+        <span class="logo-text">MOUSSA</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html#home" data-key="home">Home</a>
+        <a href="../index.html#about" data-key="about">About</a>
+        <a href="../index.html#skills" data-key="skills">Skills</a>
+        <a href="../index.html#services" data-key="services">Services</a>
+        <a href="../index.html#journey" data-key="journey">Journey</a>
+        <a href="../index.html#brand" data-key="brand">Heend Mand</a>
+        <a href="books.html" data-key="books">Books</a>
+        <a href="certificates.html" data-key="certificates">Certificates</a>
+        <a href="projects.html" data-key="projects" class="active">Projects</a>
+        <a href="../index.html#contact" data-key="contact">Contact</a>
+        <button class="language-toggle" id="languageToggle">
+          <span id="languageText">العربية</span>
+          <i class="fas fa-globe"></i>
+        </button>
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </nav>
 
     <section>
-        <div class="page-navigation">
-            <a href="../index.html" class="back-link">
-                <i class="fas fa-arrow-left"></i> <span data-key="backHome">Back to Home</span>
-            </a>
-        </div>
-        <h2 class="section-title">My <span>Projects</span></h2>
-        <div class="projects-container" id="projectsContainer">
-            <!-- Projects will be loaded by JavaScript -->
-        </div>
+      <div class="page-navigation">
+        <a href="../index.html" class="back-link">
+          <i class="fas fa-arrow-left"></i>
+          <span data-key="backHome">Back to Home</span>
+        </a>
+      </div>
+      <h1 class="section-title">My <span>Projects</span></h1>
+      <div class="projects-container" id="projectsContainer">
+        <!-- Projects will be loaded by JavaScript -->
+      </div>
     </section>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-logo">Mohamed Reda Moussa</div>
-            <p class="footer-text" data-key="footerText">Sales professional and aspiring developer passionate about technology, communication, and continuous learning.</p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/mohamed-reda-moussa-472949357" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://www.facebook.com/mooogalaxy" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://www.instagram.com/abomoussa.dev" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-                <a href="mailto:mohamed.reda.mousse@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
-                <a href="tel:+201012932133" class="social-link"><i class="fas fa-phone"></i></a>
-                <a href="../index.html" class="social-link"><i class="fas fa-home"></i></a>
-                <a href="certificates.html" class="social-link"><i class="fas fa-certificate"></i></a>
-                <a href="books.html" class="social-link"><i class="fas fa-book"></i></a>
-            </div>
-            <div class="footer-bottom"><p>&copy; 2024 Mohamed Reda Moussa. All rights reserved.</p></div>
+      <div class="footer-content">
+        <div class="footer-logo">Mohamed Reda Moussa</div>
+        <p class="footer-text" data-key="footerText">
+          Sales professional and aspiring developer passionate about technology,
+          communication, and continuous learning.
+        </p>
+        <div class="social-links">
+          <a
+            href="https://www.linkedin.com/in/mohamed-reda-moussa-472949357"
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-linkedin"></i
+          ></a>
+          <a
+            href="https://www.facebook.com/mooogalaxy"
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-facebook"></i
+          ></a>
+          <a
+            href="https://www.instagram.com/abomoussa.dev"
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+          ></a>
+          <a href="mailto:mohamed.reda.mousse@gmail.com" class="social-link"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a href="tel:+201012932133" class="social-link"
+            ><i class="fas fa-phone"></i
+          ></a>
+          <a href="../index.html" class="social-link"
+            ><i class="fas fa-home"></i
+          ></a>
+          <a href="certificates.html" class="social-link"
+            ><i class="fas fa-certificate"></i
+          ></a>
+          <a href="books.html" class="social-link"
+            ><i class="fas fa-book"></i
+          ></a>
         </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Mohamed Reda Moussa. All rights reserved.</p>
+        </div>
+      </div>
     </footer>
 
-    <a href="https://wa.me/201012932133" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-whatsapp"></i>
+    <a
+      href="https://wa.me/201012932133"
+      class="whatsapp-button"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
     </a>
     <div class="fab" id="fab"><i class="fas fa-arrow-up"></i></div>
 
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="../js/particles-config.js"></script>
     <script src="../js/language.js"></script>
+
     <script>
-        // ============================================
-        // OOP Implementation for Projects Management
-        // ============================================
+      // ============================================
+      // OOP Implementation for Projects Management
+      // ============================================
 
-        /**
-         * Project Class - Represents a single project
-         * 
-         * @param {Object} config - Project configuration object
-         * @param {string} config.title - Project title (required)
-         * @param {string} config.description - Project description (required)
-         * @param {string[]} config.tech - Array of technologies used (required)
-         * @param {string} config.link - Project URL (required)
-         * @param {string} [config.icon] - Font Awesome icon class (optional, default: 'fa-globe')
-         * @param {string} [config.image] - Custom image URL (optional, if not provided will auto-generate screenshot)
-         * @param {string} [config.category] - Project category (optional, default: 'web')
-         * @param {boolean} [config.featured] - Whether project is featured (optional, default: false)
-         * @param {Date|string} [config.date] - Project date (optional)
-         * @param {string[]} [config.tags] - Additional tags (optional)
-         */
-        class Project {
-            constructor(config) {
-                // Validation
-                if (!config.title) throw new Error('Project title is required');
-                if (!config.description) throw new Error('Project description is required');
-                if (!config.link) throw new Error('Project link is required');
+      /**
+       * Project Class - Represents a single project
+       */
+      class Project {
+        constructor(config) {
+          if (!config.title) throw new Error("Project title is required");
+          if (!config.description)
+            throw new Error("Project description is required");
+          if (!config.link) throw new Error("Project link is required");
 
-                // Required properties
-                this.title = config.title;
-                this.description = config.description;
-                this.link = config.link;
-                this.tech = config.tech || [];
+          this.title = config.title;
+          this.description = config.description;
+          this.link = config.link;
+          this.tech = config.tech || [];
+          this.icon = config.icon || "fa-globe";
+          this.image = config.image || null;
+          this.category = config.category || "web";
+          this.featured = config.featured || false;
+          this.date = config.date || new Date();
+          this.tags = config.tags || [];
+          this.id = this.generateId();
+        }
 
-                // Optional properties with defaults
-                this.icon = config.icon || 'fa-globe';
-                this.image = config.image || null;
-                this.category = config.category || 'web';
-                this.featured = config.featured || false;
-                this.date = config.date || new Date();
-                this.tags = config.tags || [];
-
-                // Generate unique ID
-                this.id = this.generateId();
-            }
-
-            /**
-             * Generate a unique ID for the project
-             * @returns {string} Unique identifier
-             */
-            generateId() {
-                const timestamp = Date.now().toString(36);
-                const random = Math.random().toString(36).substr(2, 5);
-                return `project-${timestamp}-${random}`;
-            }
-
-            /**
-             * Get the screenshot URL for the project
-             * @returns {string} Screenshot URL
-             */
-            getScreenshotUrl() {
-                if (this.image) {
-                    return this.image;
-                }
-                // Use Microlink API to generate screenshot
-                return `https://api.microlink.io/?url=${encodeURIComponent(this.link)}&screenshot=true&meta=false&embed=screenshot.url`;
-            }
-
-            /**
-             * Get formatted date string
-             * @returns {string} Formatted date
-             */
-            getFormattedDate() {
-                const date = this.date instanceof Date ? this.date : new Date(this.date);
-                return date.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                });
-            }
-
-            /**
-             * Convert project to JSON object
-             * @returns {Object} Plain object representation
-             */
-            toJSON() {
-                return {
-                    id: this.id,
-                    title: this.title,
-                    description: this.description,
-                    tech: this.tech,
-                    link: this.link,
-                    icon: this.icon,
-                    image: this.image,
-                    category: this.category,
-                    featured: this.featured,
-                    date: this.date,
-                    tags: this.tags
-                };
-            }
-
-            /**
-             * Create a Project instance from JSON
-             * @param {Object} json - JSON object
-             * @returns {Project} Project instance
-             */
-            static fromJSON(json) {
-                return new Project(json);
-            }
+        generateId() {
+          const timestamp = Date.now().toString(36);
+          const random = Math.random().toString(36).substr(2, 5);
+          return `project-${timestamp}-${random}`;
         }
 
         /**
-         * ProjectManager Class - Manages collection of projects
-         * Handles CRUD operations and rendering
+         * Get the preview image URL for the project.
+         * Returns only the manually-set image. No external API.
+         * @returns {string|null} Image URL or null if not set
          */
-        class ProjectManager {
-            constructor() {
-                /** @type {Project[]} */
-                this.projects = [];
-            }
-
-            /**
-             * Add a new project to the collection
-             * @param {Project|Object} project - Project instance or config object
-             * @returns {Project} The added project
-             */
-            addProject(project) {
-                const projectInstance = project instanceof Project ? project : new Project(project);
-                this.projects.push(projectInstance);
-                return projectInstance;
-            }
-
-            /**
-             * Add multiple projects at once
-             * @param {Array<Project|Object>} projects - Array of projects
-             * @returns {Project[]} Added projects
-             */
-            addProjects(projects) {
-                return projects.map(project => this.addProject(project));
-            }
-
-            /**
-             * Remove a project by ID
-             * @param {string} id - Project ID
-             * @returns {boolean} Success status
-             */
-            removeProject(id) {
-                const initialLength = this.projects.length;
-                this.projects = this.projects.filter(p => p.id !== id);
-                return this.projects.length < initialLength;
-            }
-
-            /**
-             * Update a project by ID
-             * @param {string} id - Project ID
-             * @param {Object} updates - Updated properties
-             * @returns {Project|null} Updated project or null
-             */
-            updateProject(id, updates) {
-                const index = this.projects.findIndex(p => p.id === id);
-                if (index === -1) return null;
-
-                // Create new project with merged properties
-                const currentProject = this.projects[index];
-                const mergedConfig = {
-                    ...currentProject.toJSON(),
-                    ...updates
-                };
-                delete mergedConfig.id; // Remove old ID
-
-                const updatedProject = new Project(mergedConfig);
-                updatedProject.id = id; // Preserve original ID
-                this.projects[index] = updatedProject;
-                return updatedProject;
-            }
-
-            /**
-             * Get a project by ID
-             * @param {string} id - Project ID
-             * @returns {Project|null} Project or null
-             */
-            getProject(id) {
-                return this.projects.find(p => p.id === id) || null;
-            }
-
-            /**
-             * Get all projects
-             * @returns {Project[]} All projects
-             */
-            getAllProjects() {
-                return [...this.projects];
-            }
-
-            /**
-             * Filter projects by category
-             * @param {string} category - Category to filter by
-             * @returns {Project[]} Filtered projects
-             */
-            filterByCategory(category) {
-                return this.projects.filter(p => p.category === category);
-            }
-
-            /**
-             * Get featured projects
-             * @returns {Project[]} Featured projects
-             */
-            getFeaturedProjects() {
-                return this.projects.filter(p => p.featured);
-            }
-
-            /**
-             * Search projects
-             * @param {string} query - Search query
-             * @returns {Project[]} Matching projects
-             */
-            searchProjects(query) {
-                const searchTerm = query.toLowerCase();
-                return this.projects.filter(project => {
-                    const searchableText = [
-                        project.title,
-                        project.description,
-                        ...project.tech,
-                        ...project.tags
-                    ].join(' ').toLowerCase();
-                    return searchableText.includes(searchTerm);
-                });
-            }
-
-            /**
-             * Sort projects by date
-             * @param {boolean} ascending - Sort order (default: false = newest first)
-             * @returns {Project[]} Sorted projects
-             */
-            sortByDate(ascending = false) {
-                return [...this.projects].sort((a, b) => {
-                    const dateA = new Date(a.date);
-                    const dateB = new Date(b.date);
-                    return ascending ? dateA - dateB : dateB - dateA;
-                });
-            }
-
-            /**
-             * Get statistics about projects
-             * @returns {Object} Statistics
-             */
-            getStatistics() {
-                const stats = {
-                    total: this.projects.length,
-                    featured: this.getFeaturedProjects().length,
-                    categories: {},
-                    technologies: {}
-                };
-
-                this.projects.forEach(project => {
-                    // Count categories
-                    stats.categories[project.category] = (stats.categories[project.category] || 0) + 1;
-                    
-                    // Count technologies
-                    project.tech.forEach(tech => {
-                        stats.technologies[tech] = (stats.technologies[tech] || 0) + 1;
-                    });
-                });
-
-                return stats;
-            }
-
-            /**
-             * Render all projects to the container
-             * @param {string} containerId - Container element ID
-             * @param {Object} options - Render options
-             * @param {boolean} options.showDate - Show project date
-             * @param {boolean} options.showCategory - Show project category
-             * @param {Function} options.filter - Filter function
-             * @param {Function} options.sort - Sort function
-             */
-            renderProjects(containerId, options = {}) {
-                const container = document.getElementById(containerId);
-                if (!container) {
-                    console.error(`Container with ID "${containerId}" not found`);
-                    return;
-                }
-
-                // Apply filters and sorting
-                let projects = [...this.projects];
-                
-                if (options.filter && typeof options.filter === 'function') {
-                    projects = projects.filter(options.filter);
-                }
-                
-                if (options.sort && typeof options.sort === 'function') {
-                    projects.sort(options.sort);
-                }
-
-                if (projects.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty-state" style="grid-column: 1/-1; text-align: center; padding: 50px;">
-                            <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--text-muted);"></i>
-                            <p style="margin-top: 20px; color: var(--text-secondary);">No projects found</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                container.innerHTML = projects.map(project => this.renderProjectCard(project, options)).join('');
-            }
-
-            /**
-             * Render a single project card
-             * @param {Project} project - Project instance
-             * @param {Object} options - Render options
-             * @returns {string} HTML string
-             */
-            renderProjectCard(project, options = {}) {
-                const screenshotUrl = project.getScreenshotUrl();
-                const showDate = options.showDate || false;
-                const showCategory = options.showCategory || false;
-                const showFeatured = options.showFeatured || false;
-
-                return `
-                    <div class="project-card" data-project-id="${project.id}">
-                        <div class="project-preview">
-                            <img src="${screenshotUrl}" 
-                                 alt="${project.title} preview" 
-                                 loading="lazy"
-                                 onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\\'project-preview-placeholder\\'><i class=\\'fas ${project.icon}\\'></div>'">
-                        </div>
-                        <div class="project-content">
-                            <h3>
-                                ${project.title}
-                                ${project.featured ? '<span class="featured-badge"><i class="fas fa-star"></i> Featured</span>' : ''}
-                            </h3>
-                            ${showDate ? `<p class="project-date"><i class="fas fa-calendar"></i> ${project.getFormattedDate()}</p>` : ''}
-                            ${showCategory ? `<p class="project-category"><i class="fas fa-folder"></i> ${project.category}</p>` : ''}
-                            <p>${project.description}</p>
-                            <div class="project-tech">
-                                ${project.tech.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
-                            </div>
-                            ${project.tags.length > 0 ? `
-                                <div class="project-tags">
-                                    ${project.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
-                                </div>
-                            ` : ''}
-                            <div class="project-links">
-                                <a href="${project.link}" class="project-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-external-link-alt"></i> ${options.viewProjectText || 'View Project'}
-                                </a>
-                                ${options.showDetails ? `
-                                    <button class="project-link" onclick="openProjectDetails('${project.id}')">
-                                        <i class="fas fa-info-circle"></i> Details
-                                    </button>
-                                ` : ''}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
+        getScreenshotUrl() {
+          if (!this.image || this.image.trim() === "") {
+            return null;
+          }
+          return this.image;
         }
 
-        /**
-         * ProjectsPage Class - Main page controller
-         * Initializes and manages the projects page
-         */
-        class ProjectsPage {
-            constructor() {
-                this.projectManager = new ProjectManager();
-                this.containerId = 'projectsContainer';
-                this.initializeProjects();
-            }
-
-            /**
-             * Initialize projects with sample data
-             * THIS IS WHERE YOU ADD NEW PROJECTS!
-             */
-            initializeProjects() {
-                // ============================================
-                // ADD YOUR PROJECTS HERE
-                // ============================================
-                // Each project needs:
-                // - title: Project name (required)
-                // - description: Short description (required)
-                // - tech: Array of technologies (required)
-                // - link: Project URL (required)
-                // - icon: Font Awesome icon (optional, default: 'fa-globe')
-                // - image: Custom image URL (optional)
-                // - category: Project category (optional, default: 'web')
-                // - featured: Boolean for featured projects (optional, default: false)
-                // - date: Project date (optional)
-                // - tags: Array of tags (optional)
-                // ============================================
-
-                const projectConfigs = [
-                    
-                    {
-                        title: "Helmy Travel",
-                        description: "A modern travel and tourism platform built with a sleek design, showcasing destinations and services with an immersive user experience.",
-                        tech: ["Next.js", "React", "Tailwind CSS", "Vercel"],
-                        link: "https://helmy-travel.vercel.app",
-                        icon: "fa-plane-departure",
-                        category: "web",
-                        featured: true,
-                        date: "2026-01-15",
-                        tags: ["travel", "tourism", "react"]
-                    },
-                    {
-                        title: "Mohamed Atalla Portfolio",
-                        description: "A professional portfolio website for Mohamed Atalla, highlighting creative work, skills, and achievements with a clean layout.",
-                        tech: ["HTML5", "CSS3", "JavaScript", "Portfolio"],
-                        link: "https://mohamed-atalla.vercel.app",
-                        icon: "fa-user-tie",
-                        category: "portfolio",
-                        featured: false,
-                        date: "2026-03-10",
-                        tags: ["portfolio", "personal"]
-                    },
-                    {
-                        title: "Sanae Delta",
-                        description: "An elegant web presence for Sanae Delta, featuring a minimalist and engaging interface.",
-                        tech: ["Next.js", "Tailwind", "Animation", "UI/UX"],
-                        link: "https://sanae-delta.vercel.app",
-                        icon: "fa-star",
-                        category: "web",
-                        featured: false,
-                        date: "2026-04-05",
-                        tags: ["design", "minimal"]
-                    },
-                    {
-                        title: "Al Jazeera Sepia",
-                        description: "A news-inspired or media-rich platform with a sepia-themed design, offering a unique visual storytelling experience.",
-                        tech: ["React", "CSS", "Media", "Design"],
-                        link: "https://al-jazeera-sepia.vercel.app",
-                        icon: "fa-newspaper",
-                        category: "media",
-                        featured: false,
-                        date: "2026-05-12",
-                        tags: ["news", "media"]
-                    },
-                    {
-                        title: "Tasneem Pied",
-                        description: "A delightful web application for Tasneem, potentially a bakery, patisserie, or creative portfolio with a charming aesthetic.",
-                        tech: ["JavaScript", "HTML", "CSS", "Vercel"],
-                        link: "https://tasneem-pied.vercel.app",
-                        icon: "fa-cake-candles",
-                        category: "web",
-                        featured: true,
-                        date: "2025-06-18",
-                        tags: ["bakery", "creative"]
-                    },
-                    {
-                        title: "Ashraket Gamal",
-                        description: "A personal or business website for Ashraket Gamal, showcasing services, projects, or a brand identity with a polished look.",
-                        tech: ["React", "Tailwind", "Vercel", "Responsive"],
-                        link: "https://ashraket-gamal.vercel.app",
-                        icon: "fa-sun",
-                        category: "business",
-                        featured: false,
-                        date: "2025-07-22",
-                        tags: ["business", "brand"]
-                    },
-                    {
-                        title: "Malak Anime Art",
-                        description: "An anime art portfolio showcasing original monochrome pencil drawings, character designs, emotional portraits, and fantasy artwork.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                        link: "https://malak-roan.vercel.app/",
-                        icon: "fa-palette",
-                        category: "web",
-                        featured: false,
-                        date: "2026-08-27",
-                        tags: ["anime", "art", "drawing", "gallery"]
-                    },
-                    {
-                        title: "Hossam El Karashy",
-                        description: "A robust portfolio or business site for Hossam El Karashy, emphasizing expertise, professionalism, and a strong visual presence.",
-                        tech: ["React", "HTML5", "CSS3", "Portfolio"],
-                        link: "https://hossam-el-karashy.vercel.app",
-                        icon: "fa-briefcase",
-                        category: "portfolio",
-                        featured: false,
-                        date: "2025-09-14",
-                        tags: ["portfolio", "professional"]
-                    },
-                    {
-                        title: "Salma Theta",
-                        description: "A creative and modern website for Salma, possibly a designer, developer, or artist, with a focus on theta-inspired branding.",
-                        tech: ["JavaScript", "Tailwind", "Animation", "Design"],
-                        link: "https://salma-theta.vercel.app",
-                        icon: "fa-paint-brush",
-                        category: "creative",
-                        featured: false,
-                        date: "2025-10-08",
-                        tags: ["creative", "artist"]
-                    },
-                    {
-                        title: "Haneen Two",
-                        description: "A dual-concept or second-iteration website for Haneen, offering a blend of personal branding, blog, or service showcase.",
-                        tech: ["React", "CSS", "Vercel", "Interactive"],
-                        link: "https://haneen-two.vercel.app",
-                        icon: "fa-heart",
-                        category: "web",
-                        featured: false,
-                        date: "2025-11-20",
-                        tags: ["personal", "blog"]
-                    },
-                    {
-                        title: "Heend Made",
-                        description: "A handmade e-commerce website for showcasing and selling bags, crochet, dresses, knitwear, and accessories, featuring an interactive shopping cart, checkout system, WhatsApp ordering, multiple payment methods, and an admin dashboard.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel", "E-commerce"],
-                        link: "https://heend-made-bzvf.vercel.app/",
-                        icon: "fa-bag-shopping",
-                        category: "web",
-                        featured: true,
-                        date: "2025",
-                        tags: ["handmade", "e-commerce", "shopping", "whatsapp"]
-                    },
-                    {
-                        title: "Heed Made CRM",
-                        description: "A customer management dashboard for Heed Made with sales tracking, customer records, search and filtering, sales statistics, and Excel export functionality.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel", "CRM"],
-                        link: "https://heend-made-brqh.vercel.app/",
-                        icon: "fa-users",
-                        category: "web",
-                        featured: false,
-                        date: "2025-11-20",
-                        tags: ["crm", "customers", "sales", "dashboard"]
-                    },
-                    {
-                        title: "AbN BALED",
-                        description: "A photography portfolio website for showcasing captured moments and visual work with a dedicated management dashboard.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                        link: "https://ab-n-baled.vercel.app/",
-                        icon: "fa-camera",
-                        category: "web",
-                        featured: false,
-                        date: "2026-08-27",
-                        tags: ["photography", "portfolio", "gallery"]
-                    },
-                    {
-                        title: "El Timsah Barber",
-                        description: "A modern barber business website featuring haircut services, pricing, gallery, customer reviews, and appointment booking.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                        link: "https://el-timsah.vercel.app/",
-                        icon: "fa-scissors",
-                        category: "web",
-                        featured: false,
-                        date: "2026-08-27",
-                        tags: ["barber", "business", "booking", "gallery"]
-                    },
-                    {
-                        title: "Sanae Arrouch Portfolio",
-                        description: "A professional portfolio website for a Marketing and Organizational Management specialist, showcasing education, skills, services, portfolio projects, testimonials, and contact information.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                        link: "https://sanae-delta.vercel.app/",
-                        icon: "fa-bullhorn",
-                        category: "web",
-                        featured: false,
-                        date: "2026",
-                        tags: ["portfolio", "marketing", "branding", "management"]
-                    },
-                    {
-                        title: "Instagram Pro Tools",
-                        description: "A web-based collection of useful Instagram tools designed for content creators, social media management, and productivity.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                        link: "https://instagram-pro-tools.vercel.app/",
-                        icon: "fa-instagram",
-                        category: "web",
-                        featured: false,
-                        date: "2026-08-28",
-                        tags: ["instagram", "social-media", "tools", "creators"]
-                    },
-                    {
-                        title: "Heend Made",
-                        description: "A modern handmade business platform that connects designers, content creators, marketing, sales, customer support, and data to build a collaborative community-driven business system.",
-                        tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                        link: "https://the-brand-idea.vercel.app/",
-                        icon: "fa-hand-sparkles",
-                        category: "web",
-                        featured: false,
-                        date: "2026-09-25",
-                        tags: [
-                            "handmade",
-                            "business",
-                            "community",
-                            "marketing",
-                            "sales",
-                            "data",
-                            "ecommerce"
-                        ]
-                    },
-                    {
-                            title: "Ashraket Gamal - Flight Attendant Portfolio",
-                            description: "A professional flight attendant portfolio showcasing aviation experience, safety expertise, customer service skills, multilingual communication, leadership, and professional career achievements.",
-                            tech: ["HTML", "CSS", "JavaScript", "Vercel"],
-                            link: "https://ashraket-gamal.vercel.app/",
-                            icon: "fa-plane",
-                            category: "web",
-                            featured: false,
-                            date: "2026-09-25",
-                            tags: [
-                                "flight-attendant",
-                                "aviation",
-                                "portfolio",
-                                "professional",
-                                "customer-service",
-                                "travel",
-                                "career"
-                            ]
-                        },
-                    // ============================================
-                    // ADD NEW PROJECTS HERE - Copy the template below
-                    // ============================================
-                    // {
-                    //     title: "Your Project Name",
-                    //     description: "Your project description here",
-                    //     tech: ["Technology1", "Technology2", "Technology3"],
-                    //     link: "https://your-project-link.com",
-                    //     icon: "fa-your-icon", // Font Awesome icon class
-                    //     category: "your-category", // web, portfolio, business, creative, media
-                    //     featured: false, // true for featured projects
-                    //     date: "2024-12-01", // YYYY-MM-DD format
-                    //     tags: ["tag1", "tag2"] // Additional tags
-                    // }
-                    {
-                        title: "The Hive",
-                        description: "A dynamic collaborative workspace or community hub website featuring modern aesthetics and smooth navigation for team productivity.",
-                        tech: ["React", "CSS3", "JavaScript", "Responsive"],
-                        link: "https://new-the-hive.vercel.app",
-                        icon: "fa-hive",
-                        category: "web",
-                        featured: false,
-                        date: "2024-02-20",
-                        tags: ["community", "collaboration"]
-                    },
-                ];
-
-                // Add all projects to the manager
-                this.projectManager.addProjects(projectConfigs);
-            }
-
-            /**
-             * Render the projects page
-             */
-            render() {
-                this.projectManager.renderProjects(this.containerId, {
-                    showDate: false,
-                    showCategory: false,
-                    showFeatured: true,
-                    viewProjectText: 'View Project',
-                    // Sort projects by date (newest first)
-                    sort: (a, b) => new Date(b.date) - new Date(a.date)
-                });
-
-                // Log statistics
-                console.log('Projects Statistics:', this.projectManager.getStatistics());
-            }
-
-            /**
-             * Get all projects
-             * @returns {Project[]} All projects
-             */
-            getProjects() {
-                return this.projectManager.getAllProjects();
-            }
-
-            /**
-             * Add a new project dynamically
-             * @param {Object} projectConfig - Project configuration
-             */
-            addNewProject(projectConfig) {
-                const project = this.projectManager.addProject(projectConfig);
-                this.render(); // Re-render the page
-                return project;
-            }
+        getFormattedDate() {
+          const date =
+            this.date instanceof Date ? this.date : new Date(this.date);
+          return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
         }
 
-        // ============================================
-        // PAGE INITIALIZATION
-        // ============================================
+        toJSON() {
+          return {
+            id: this.id,
+            title: this.title,
+            description: this.description,
+            tech: this.tech,
+            link: this.link,
+            icon: this.icon,
+            image: this.image,
+            category: this.category,
+            featured: this.featured,
+            date: this.date,
+            tags: this.tags,
+          };
+        }
 
-        // Wait for DOM to be ready
-        document.addEventListener('DOMContentLoaded', () => {
-            // Initialize the projects page
-            const projectsPage = new ProjectsPage();
-            
-            // Render the projects
-            projectsPage.render();
+        static fromJSON(json) {
+          return new Project(json);
+        }
+      }
 
-            // Expose the projects page to global scope for debugging
-            window.projectsPage = projectsPage;
+      /**
+       * ProjectManager Class - Manages collection of projects
+       */
+      class ProjectManager {
+        constructor() {
+          this.projects = [];
+        }
 
-            // ============================================
-            // HOW TO ADD A NEW PROJECT
-            // ============================================
-            // Option 1: Add to the projectConfigs array above (recommended)
-            // Option 2: Use the console:
-            // window.projectsPage.addNewProject({
-            //     title: "My New Project",
-            //     description: "Description of my new project",
-            //     tech: ["HTML", "CSS", "JS"],
-            //     link: "https://my-project.com",
-            //     icon: "fa-code",
-            //     category: "web",
-            //     featured: false,
-            //     date: "2024-12-25",
-            //     tags: ["new", "project"]
-            // });
-            // ============================================
+        addProject(project) {
+          const projectInstance =
+            project instanceof Project ? project : new Project(project);
+          this.projects.push(projectInstance);
+          return projectInstance;
+        }
 
-            // Initialize navigation
-            const menuToggle = document.getElementById('menuToggle');
-            const navLinks = document.getElementById('navLinks');
-            const navbar = document.getElementById('navbar');
+        addProjects(projects) {
+          return projects.map((project) => this.addProject(project));
+        }
 
-            function toggleMenu() {
-                menuToggle.classList.toggle('active');
-                navLinks.classList.toggle('active');
-                document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-            }
+        removeProject(id) {
+          const initialLength = this.projects.length;
+          this.projects = this.projects.filter((p) => p.id !== id);
+          return this.projects.length < initialLength;
+        }
 
-            function closeMenu() {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+        updateProject(id, updates) {
+          const index = this.projects.findIndex((p) => p.id === id);
+          if (index === -1) return null;
 
-            if (menuToggle && navLinks) {
-                menuToggle.addEventListener('click', toggleMenu);
-                document.querySelectorAll('.nav-links a').forEach(link => {
-                    link.addEventListener('click', closeMenu);
-                });
-            }
+          const currentProject = this.projects[index];
+          const mergedConfig = {
+            ...currentProject.toJSON(),
+            ...updates,
+          };
+          delete mergedConfig.id;
 
-            window.addEventListener('scroll', () => {
-                if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+          const updatedProject = new Project(mergedConfig);
+          updatedProject.id = id;
+          this.projects[index] = updatedProject;
+          return updatedProject;
+        }
+
+        getProject(id) {
+          return this.projects.find((p) => p.id === id) || null;
+        }
+
+        getAllProjects() {
+          return [...this.projects];
+        }
+
+        filterByCategory(category) {
+          return this.projects.filter((p) => p.category === category);
+        }
+
+        getFeaturedProjects() {
+          return this.projects.filter((p) => p.featured);
+        }
+
+        searchProjects(query) {
+          const searchTerm = query.toLowerCase();
+          return this.projects.filter((project) => {
+            const searchableText = [
+              project.title,
+              project.description,
+              ...project.tech,
+              ...project.tags,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return searchableText.includes(searchTerm);
+          });
+        }
+
+        sortByDate(ascending = false) {
+          return [...this.projects].sort((a, b) => {
+            const dateA = new Date(a.date);
+            const dateB = new Date(b.date);
+            return ascending ? dateA - dateB : dateB - dateA;
+          });
+        }
+
+        getStatistics() {
+          const stats = {
+            total: this.projects.length,
+            featured: this.getFeaturedProjects().length,
+            categories: {},
+            technologies: {},
+          };
+
+          this.projects.forEach((project) => {
+            stats.categories[project.category] =
+              (stats.categories[project.category] || 0) + 1;
+            project.tech.forEach((tech) => {
+              stats.technologies[tech] = (stats.technologies[tech] || 0) + 1;
             });
+          });
 
-            // Initialize back to top button
-            const fab = document.getElementById("fab");
-            if (fab) {
-                window.addEventListener("scroll", () => fab.classList.toggle('show', window.scrollY > 300));
-                fab.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-            }
+          return stats;
+        }
 
-            // Add language translations
-            if (typeof texts !== 'undefined') {
-                if (!texts.en) texts.en = {};
-                if (!texts.ar) texts.ar = {};
-                texts.en.backHome = "Back to Home";
-                texts.ar.backHome = "العودة للرئيسية";
-                texts.en.viewProject = "View Project";
-                texts.ar.viewProject = "عرض المشروع";
-            }
+        renderProjects(containerId, options = {}) {
+          const container = document.getElementById(containerId);
+          if (!container) {
+            console.error(`Container with ID "${containerId}" not found`);
+            return;
+          }
+
+          let projects = [...this.projects];
+
+          if (options.filter && typeof options.filter === "function") {
+            projects = projects.filter(options.filter);
+          }
+
+          if (options.sort && typeof options.sort === "function") {
+            projects.sort(options.sort);
+          }
+
+          if (projects.length === 0) {
+            container.innerHTML = `
+              <div class="empty-state">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--text-muted);"></i>
+                <p style="margin-top: 20px; color: var(--text-secondary);">No projects found</p>
+              </div>
+            `;
+            return;
+          }
+
+          container.innerHTML = projects
+            .map((project) => this.renderProjectCard(project, options))
+            .join("");
+        }
+
+        /**
+         * Render a single project card.
+         * Shows manual image if available; falls back to icon placeholder.
+         */
+        renderProjectCard(project, options = {}) {
+          const previewUrl = project.getScreenshotUrl();
+          const showDate = options.showDate || false;
+          const showCategory = options.showCategory || false;
+
+          const previewHTML = previewUrl
+            ? `
+              <div class="project-preview">
+                <img src="${previewUrl}"
+                     alt="${project.title} preview"
+                     loading="lazy"
+                     onerror="this.onerror=null; this.parentNode.innerHTML='<div class=\\'project-preview-placeholder\\'><i class=\\'fas ${project.icon}\\'></i></div>'">
+              </div>
+            `
+            : `
+              <div class="project-preview">
+                <div class="project-preview-placeholder"><i class="fas ${project.icon}"></i></div>
+              </div>
+            `;
+
+          return `
+            <div class="project-card" data-project-id="${project.id}">
+              ${previewHTML}
+              <div class="project-content">
+                <h3>
+                  ${project.title}
+                  ${project.featured ? '<span class="featured-badge"><i class="fas fa-star"></i> Featured</span>' : ""}
+                </h3>
+                ${showDate ? `<p class="project-date"><i class="fas fa-calendar"></i> ${project.getFormattedDate()}</p>` : ""}
+                ${showCategory ? `<p class="project-category"><i class="fas fa-folder"></i> ${project.category}</p>` : ""}
+                <p>${project.description}</p>
+                <div class="project-tech">
+                  ${project.tech.map((tech) => `<span class="tech-tag">${tech}</span>`).join("")}
+                </div>
+                <div class="project-links">
+                  <a href="${project.link}" class="project-link" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-external-link-alt"></i> ${options.viewProjectText || "View Project"}
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      /**
+       * ProjectsPage Class - Main page controller
+       */
+      class ProjectsPage {
+        constructor() {
+          this.projectManager = new ProjectManager();
+          this.containerId = "projectsContainer";
+          this.initializeProjects();
+        }
+
+        initializeProjects() {
+          const projectConfigs = [
+            {
+              title:
+                "Moussa English Academy — Personal English Learning Platform",
+              description:
+                "A personal offline English-learning platform built as a single-page app. Features a dashboard with CEFR levels A1–A2, 54 lessons, a daily study plan, skill tracking across grammar, vocabulary, reading, writing, listening, and speaking, plus streaks, achievements, a grammar library, vocabulary lists, stories, conversations, and reading/writing/speaking practice.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://moussa-academy.vercel.app/#/dashboard",
+              icon: "fa-graduation-cap",
+              category: "web",
+              featured: true,
+              image: "../images/projects/moussa-academy.png",
+            },
+            {
+              title: "Moussa & the Crew — 8_3asaker",
+              description:
+                "An Arabic interactive page for tracking a shared team mission between 8 members (Moussa & the Crew). Features a countdown to March 1, 2028, daily and monthly progress tracking, key milestones, member profile cards, and sections for diaries, the bus, and finances.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://83asaker.vercel.app/",
+              icon: "fa-people-group",
+              category: "web",
+              featured: true,
+              image: "../images/projects/8-3asaker.png",
+            },
+            {
+              title: "Fatma El-Sayed — Student & Data Analyst",
+              description:
+                "A personal portfolio for Fatma El-Sayed, a high school student into data analysis, design, and basketball (jersey #30). The site showcases Power BI dashboards, DAX measures, data analysis projects, certificates, and a personal timeline.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://fatma-el-sayed.vercel.app/",
+              icon: "fa-chart-line",
+              category: "web",
+              featured: true,
+              date: "2025-01-20",
+              image: "../images/projects/fatma-el-sayed.png",
+            },
+            {
+              title: "Helmy Travel",
+              description:
+                "A modern travel and tourism platform built with a sleek design, showcasing destinations and services with an immersive user experience.",
+              tech: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+              link: "https://helmy-travel.vercel.app",
+              icon: "fa-plane-departure",
+              category: "web",
+              featured: true,
+              date: "2026-01-15",
+              image: "../images/projects/helmy-travel.png",
+            },
+            {
+              title: "Mohamed Atalla Portfolio",
+              description:
+                "A professional portfolio website for Mohamed Atalla, highlighting creative work, skills, and achievements with a clean layout.",
+              tech: ["HTML5", "CSS3", "JavaScript", "Portfolio"],
+              link: "https://mohamed-atalla.vercel.app",
+              icon: "fa-user-tie",
+              category: "portfolio",
+              featured: false,
+              date: "2026-03-10",
+              image: "../images/projects/mohamed-atalla.png",
+            },
+            {
+              title: "Al Jazeera Sepia",
+              description:
+                "A news-inspired or media-rich platform with a sepia-themed design, offering a unique visual storytelling experience.",
+              tech: ["React", "CSS", "Media", "Design"],
+              link: "https://al-jazeera-sepia.vercel.app",
+              icon: "fa-newspaper",
+              category: "media",
+              featured: false,
+              date: "2026-05-12",
+              image: "../images/projects/al-jazeera-sepia.png",
+            },
+            {
+              title: "Tasneem Pied",
+              description:
+                "A delightful web application for Tasneem, potentially a bakery, patisserie, or creative portfolio with a charming aesthetic.",
+              tech: ["JavaScript", "HTML", "CSS", "Vercel"],
+              link: "https://tasneem-pied.vercel.app",
+              icon: "fa-cake-candles",
+              category: "web",
+              featured: true,
+              date: "2026-06-18",
+              image: "../images/projects/tasneem-pied.png",
+            },
+            {
+              title: "Ashraket Gamal",
+              description:
+                "A personal or business website for Ashraket Gamal, showcasing services, projects, or a brand identity with a polished look.",
+              tech: ["React", "Tailwind", "Vercel", "Responsive"],
+              link: "https://ashraket-gamal.vercel.app",
+              icon: "fa-sun",
+              category: "business",
+              featured: false,
+              date: "2026-07-22",
+              image: "../images/projects/ashraket-gamal.png",
+            },
+            {
+              title: "Malak Anime Art",
+              description:
+                "An anime art portfolio showcasing original monochrome pencil drawings, character designs, emotional portraits, and fantasy artwork.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://malak-roan.vercel.app/",
+              icon: "fa-palette",
+              category: "web",
+              featured: false,
+              date: "2026-08-27",
+              image: "../images/projects/malak-anime-art.png",
+            },
+            {
+              title: "Hossam El Karashy",
+              description:
+                "A robust portfolio or business site for Hossam El Karashy, emphasizing expertise, professionalism, and a strong visual presence.",
+              tech: ["React", "HTML5", "CSS3", "Portfolio"],
+              link: "https://hossam-el-karashy.vercel.app",
+              icon: "fa-briefcase",
+              category: "portfolio",
+              featured: false,
+              date: "2025-09-14",
+              image: "../images/projects/hossam-el-karashy.png",
+            },
+            {
+              title: "Salma Theta",
+              description:
+                "A creative and modern website for Salma, possibly a designer, developer, or artist, with a focus on theta-inspired branding.",
+              tech: ["JavaScript", "Tailwind", "Animation", "Design"],
+              link: "https://salma-theta.vercel.app",
+              icon: "fa-paint-brush",
+              category: "creative",
+              featured: false,
+              date: "2025-10-08",
+              image: "../images/projects/salma-theta.png",
+            },
+            {
+              title: "Haneen Two",
+              description:
+                "A dual-concept or second-iteration website for Haneen, offering a blend of personal branding, blog, or service showcase.",
+              tech: ["React", "CSS", "Vercel", "Interactive"],
+              link: "https://haneen-two.vercel.app",
+              icon: "fa-heart",
+              category: "web",
+              featured: false,
+              date: "2025-11-20",
+              image: "../images/projects/haneen-two.png",
+            },
+            {
+              title: "Heend Made",
+              description:
+                "A handmade e-commerce website for showcasing and selling bags, crochet, dresses, knitwear, and accessories, featuring an interactive shopping cart, checkout system, WhatsApp ordering, multiple payment methods, and an admin dashboard.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel", "E-commerce"],
+              link: "https://heend-made-bzvf.vercel.app/",
+              icon: "fa-bag-shopping",
+              category: "web",
+              featured: true,
+              date: "2025",
+              image: "../images/projects/000000000000.png",
+            },
+            {
+              title: "Heed Made CRM",
+              description:
+                "A customer management dashboard for Heed Made with sales tracking, customer records, search and filtering, sales statistics, and Excel export functionality.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel", "CRM"],
+              link: "https://heend-made-brqh.vercel.app/",
+              icon: "fa-users",
+              category: "web",
+              featured: false,
+              date: "2025-11-20",
+              image: "../images/projects/heend-made-crm.png",
+            },
+            {
+              title: "AbN BALED",
+              description:
+                "A photography portfolio website for showcasing captured moments and visual work with a dedicated management dashboard.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://ab-n-baled.vercel.app/",
+              icon: "fa-camera",
+              category: "web",
+              featured: false,
+              date: "2026-08-27",
+              image: "../images/projects/abn-baled.png",
+            },
+            {
+              title: "El Timsah Barber",
+              description:
+                "A modern barber business website featuring haircut services, pricing, gallery, customer reviews, and appointment booking.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://el-timsah.vercel.app/",
+              icon: "fa-scissors",
+              category: "web",
+              featured: false,
+              date: "2026-08-27",
+              image: "../images/projects/el-timsah-barber.png",
+            },
+            {
+              title: "Sanae Arrouch Portfolio",
+              description:
+                "A professional portfolio website for a Marketing and Organizational Management specialist, showcasing education, skills, services, portfolio projects, testimonials, and contact information.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://sanae-delta.vercel.app/",
+              icon: "fa-bullhorn",
+              category: "web",
+              featured: false,
+              date: "2026",
+              image: "../images/projects/sanae-arrouch.png",
+            },
+            {
+              title: "Instagram Pro Tools",
+              description:
+                "A web-based collection of useful Instagram tools designed for content creators, social media management, and productivity.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://instagram-pro-tools.vercel.app/",
+              icon: "fa-instagram",
+              category: "web",
+              featured: false,
+              date: "2026-08-28",
+              image: "../images/projects/instagram-pro-tools.png",
+            },
+            {
+              title: "Heend Made — Community Business Platform",
+              description:
+                "A modern handmade business platform that connects designers, content creators, marketing, sales, customer support, and data to build a collaborative community-driven business system.",
+              tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+              link: "https://the-brand-idea.vercel.app/",
+              icon: "fa-hand-sparkles",
+              category: "web",
+              featured: false,
+              date: "2026-09-25",
+              image: "../images/projects/heend-made.png",
+            },
+            {
+              title: "The Hive",
+              description:
+                "A dynamic collaborative workspace or community hub website featuring modern aesthetics and smooth navigation for team productivity.",
+              tech: ["React", "CSS3", "JavaScript", "Responsive"],
+              link: "https://new-the-hive.vercel.app",
+              icon: "fa-hive",
+              category: "web",
+              featured: false,
+              date: "2024-02-20",
+              image: "../images/projects/the-hive.png",
+            },
+          ];
+
+          this.projectManager.addProjects(projectConfigs);
+        }
+
+        render() {
+          this.projectManager.renderProjects(this.containerId, {
+            showDate: false,
+            showCategory: false,
+            showFeatured: true,
+            viewProjectText: "View Project",
+            sort: (a, b) => new Date(b.date) - new Date(a.date),
+          });
+
+          console.log(
+            "Projects Statistics:",
+            this.projectManager.getStatistics(),
+          );
+        }
+
+        getProjects() {
+          return this.projectManager.getAllProjects();
+        }
+
+        addNewProject(projectConfig) {
+          const project = this.projectManager.addProject(projectConfig);
+          this.render();
+          return project;
+        }
+      }
+
+      // ============================================
+      // PAGE INITIALIZATION
+      // ============================================
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const projectsPage = new ProjectsPage();
+        projectsPage.render();
+        window.projectsPage = projectsPage;
+
+        // Navigation
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        const navbar = document.getElementById("navbar");
+
+        function toggleMenu() {
+          menuToggle.classList.toggle("active");
+          navLinks.classList.toggle("active");
+          document.body.style.overflow = navLinks.classList.contains("active")
+            ? "hidden"
+            : "";
+        }
+
+        function closeMenu() {
+          menuToggle.classList.remove("active");
+          navLinks.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        if (menuToggle && navLinks) {
+          menuToggle.addEventListener("click", toggleMenu);
+          document.querySelectorAll(".nav-links a").forEach((link) => {
+            link.addEventListener("click", closeMenu);
+          });
+        }
+
+        window.addEventListener("scroll", () => {
+          if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 50);
         });
-    </script>
-    <script src="../js/main.js"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="../js/particles-config.js"></script>
-    <script src="../js/language.js"></script>
-    <script src="../js/birthday.js"></script>
-    <script src="../js/main.js"></script>
-</body>
 
+        // Back to top button
+        const fab = document.getElementById("fab");
+        if (fab) {
+          window.addEventListener("scroll", () =>
+            fab.classList.toggle("show", window.scrollY > 300),
+          );
+          fab.addEventListener("click", () =>
+            window.scrollTo({ top: 0, behavior: "smooth" }),
+          );
+        }
+      });
+    </script>
+  </body>
 </html>
